@@ -1,0 +1,48 @@
+\documentclass{hcmut-report}
+
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\sisetup{per-mode=symbol,group-digits=false,retain-explicit-plus=true}
+\DeclareSIUnit{\calorie}{cal}
+\DeclareSIUnit{\kilocalorie}{kcal}
+\DeclareSIUnit{\molar}{M}
+\DeclareSIUnit{\normality}{N}
+
+\hypersetup{
+  pdftitle={General Chemistry Laboratory Report | CH1004},
+  pdfauthor={Đào Thái Bảo, Dương Gia Bảo, Nguyễn Kim Bảo},
+  pdfsubject={Units 2, 4 and 8 | Class CC18 | Group I}
+}
+\pdfstringdefDisableCommands{\def\ce#1{#1}}
+
+\title{Laboratory Report}
+\coursecode{CH1004}
+\instructor{Lê Thị Thúy}
+\classcode{CC18}
+\labgroup{I}
+\stuname{%
+  \vietname{Đào Thái Bảo} & 2651642\\
+  \vietname{Dương Gia Bảo} & 2550013\\
+  \vietname{Nguyễn Kim Bảo} & 2550265\\
+}
+\reporttime{Ho Chi Minh City, December 2026}
+
+\begin{document}
+\coverpage
+\reportcontents
+
+\input{chapters/unit2}
+\clearpage
+\input{chapters/unit4}
+\clearpage
+\input{chapters/unit8}
+
+\input{refs/manual}
+
+\par\smallskip
+{\small\sffamily\bfseries Printed attachment}\enspace
+Original experimental data sheet signed by the instructor.
+
+\end{document}

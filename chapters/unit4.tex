@@ -1,0 +1,197 @@
+% !TeX root = ../report.tex
+\unitstart{4}{Reaction Rates}{27 November 2026}
+\label{sec:rates}
+
+\partheading{I}{Experimental Results}
+
+Each mixture had a total volume of \qty{40}{\milli\litre}. One time
+was recorded per condition. The initial concentration \(C_0\) after
+mixing follows \(C_0=C_{\mathrm{stock}}V_{\mathrm{stock}}/V_{\mathrm{mix}}\).
+For Experiment~1, condition~1,
+\[
+\begin{aligned}
+  {[\ce{Na2S2O3}]_0} &= \qty{0.1}{\molar}
+    \times \frac{\qty{4}{\milli\litre}}{\qty{40}{\milli\litre}}
+    = \qty{0.010}{\molar},\\
+  [\ce{H2SO4}]_0 &= \qty{0.4}{\molar}
+    \times \frac{\qty{8}{\milli\litre}}{\qty{40}{\milli\litre}}
+    = \qty{0.080}{\molar}.
+\end{aligned}
+\]
+The time \(\Delta t\) measures how long the mixture took to reach visible
+sulfur cloudiness. For a comparable amount of sulfur at this threshold,
+the rate proxy is \(v_{\mathrm{est}}=1/\Delta t\) \cite[pp.~27--29]{manual}.
+With the other reactant held constant, the apparent order \(p\) for
+conditions \(i\) and \(j\) is
+\[
+  p = \frac{\ln(\Delta t_i/\Delta t_j)}{\ln(C_{0,j}/C_{0,i})}.
+\]
+
+\experiment{1}{Reaction Order with Respect to
+  \texorpdfstring{\ce{Na2S2O3}}{Na2S2O3}}
+
+\begin{minipage}{\linewidth}
+  \captionof{table}{Thiosulfate series at fixed sulfuric acid concentration.}
+  \label{tab:u4-thiosulfate}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l
+      S[table-format=1.3] S[table-format=1.3] S[table-format=3.0]@{}}
+    \toprule
+    Condition & {\([\ce{Na2S2O3}]_0\) (\unit{\molar})}
+      & {\([\ce{H2SO4}]_0\) (\unit{\molar})}
+      & {\(\Delta t\) (\unit{\second})} \\
+    \midrule
+    1 & 0.010 & 0.080 & 128 \\
+    2 & 0.020 & 0.080 &  60 \\
+    3 & 0.040 & 0.080 &  30 \\
+    \bottomrule
+  \end{tabular*}
+\end{minipage}
+
+For the two successive doublings of thiosulfate concentration,
+\[
+  m_1=\frac{\ln(128/60)}{\ln 2}\approx 1.093,
+  \qquad
+  m_2=\frac{\ln(60/30)}{\ln 2}=1.000.
+\]
+\result{\(\overline m=(m_1+m_2)/2\approx1.047\)}
+\labcomment{The time roughly halved at each doubling, consistent with
+an approximately first-order dependence on thiosulfate.}
+
+\newpage
+
+\experiment{2}{Reaction Order with Respect to
+  \texorpdfstring{\ce{H2SO4}}{H2SO4}}
+
+\begin{minipage}{\linewidth}
+  \captionof{table}{Sulfuric acid series at fixed thiosulfate concentration.}
+  \label{tab:u4-acid}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l
+      S[table-format=1.3] S[table-format=1.3] S[table-format=3.0]@{}}
+    \toprule
+    Condition & {\([\ce{Na2S2O3}]_0\) (\unit{\molar})}
+      & {\([\ce{H2SO4}]_0\) (\unit{\molar})}
+      & {\(\Delta t\) (\unit{\second})} \\
+    \midrule
+    1 & 0.020 & 0.040 & 60 \\
+    2 & 0.020 & 0.080 & 48 \\
+    3 & 0.020 & 0.160 & 46 \\
+    \bottomrule
+  \end{tabular*}
+\end{minipage}
+
+The same comparison for sulfuric acid gives
+\[
+  n_1=\frac{\ln(60/48)}{\ln 2}\approx 0.322,
+  \qquad
+  n_2=\frac{\ln(48/46)}{\ln 2}\approx 0.061.
+\]
+\result{\(\overline n=(n_1+n_2)/2\approx0.192\)}
+\labcomment{A fourfold increase in acid concentration shortened the time
+  from \qty{60}{\second} to \qty{46}{\second}. The small positive order
+  reflects a weak dependence on acid over this range.}
+
+\subsection*{Empirical Rate Expression and Overall Reaction Order}
+
+The two mean orders give an apparent overall order of
+\(\overline m+\overline n\approx1.24\) and the empirical expression
+\begin{equation}
+  v_{\mathrm{est}}=k_{\mathrm{app}}
+    [\ce{Na2S2O3}]_0^{1.05}[\ce{H2SO4}]_0^{0.19}.
+  \tag{4.1}\label{eq:u4-rate-proxy}
+\end{equation}
+Here \(k_{\mathrm{app}}\) is the proportionality constant for \(1/\Delta t\).
+At the same concentrations (\qty{0.020}{\molar} thiosulfate and
+\qty{0.080}{\molar} acid), one series gave \qty{60}{\second} and
+\qty{48}{\second} in the other. This difference limits how precisely
+we can estimate the orders, especially for the acid. Mixing,
+temperature, timing and judging the onset of cloudiness could all
+affect the measured time.
+
+\begin{minipage}{\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.88\linewidth, height=51mm,
+      xmin=0.88, xmax=4.13, ymin=0.7, ymax=4.6,
+      xtick={1,2,4}, xticklabels={\(1\times\),\(2\times\),\(4\times\)},
+      ytick={1,2,3,4},
+      xlabel={Relative initial concentration of varied reactant},
+      ylabel={Relative rate proxy},
+      axis lines=box, axis line style={black!58},
+      tick align=outside, tick label style={font=\small},
+      label style={font=\small},
+      ymajorgrids, major grid style={black!15},
+      legend style={at={(0.05,0.95)},anchor=north west,
+        draw=none,fill=white,font=\small},
+      legend cell align=left,
+    ]
+      \addplot[black,thick,mark=*,mark size=1.9pt]
+        coordinates {(1,1.000) (2,2.133) (4,4.267)};
+      \addlegendentry{\ce{Na2S2O3} series}
+      \addplot[black!72,thick,densely dashed,mark=square,
+        mark size=2.6pt,mark options={solid}]
+        coordinates {(1,1.000) (2,1.250) (4,1.304)};
+      \addlegendentry{\ce{H2SO4} series}
+    \end{axis}
+  \end{tikzpicture}
+  \captionof{figure}{Relative rate proxy for both concentration series.
+    Each series is normalized to its own first condition,
+    \(v_{\mathrm{est},i}/v_{\mathrm{est},1}=\Delta t_1/\Delta t_i\).}
+  \label{fig:u4-normalized-rate}
+\end{minipage}
+
+\newpage
+
+\partheading{II}{Answer the Questions}
+
+\begin{labquestions}
+  \labquestion{In the experiment above, what is the effect of the
+    concentrations of \ce{Na2S2O3} and \ce{H2SO4} on
+    the reaction rate? Write the reaction rate expression. Determine the
+    orders of the reaction.}
+
+  Increasing either concentration shortened the time to cloudiness.
+  Thiosulfate had the larger effect. Equation~\eqref{eq:u4-rate-proxy}
+  gives an apparent order of \(1.047\) for thiosulfate and \(0.192\)
+  for sulfuric acid, for an overall order of \(1.24\).
+
+  \labquestion{Mechanism of the reaction can be written as
+    \[
+      \begin{aligned}
+        \ce{H2SO4 + Na2S2O3}
+          &\longrightarrow \ce{Na2SO4 + H2S2O3}
+          &&\text{(1)}\\
+        \ce{H2S2O3}
+          &\longrightarrow \ce{H2SO3 + S}\downarrow
+          &&\text{(2)}
+      \end{aligned}
+    \]
+    Based on the experimental results, may we conclude that the reaction
+    (1) or (2) is the rate-determining step, which is the slowest step of
+    the reaction? Recall that in these experiments, the amount of the acid
+    \ce{H2SO4} is always used in excess.}
+
+  Step (2) may be the slower step. Sulfuric acid was in excess, and
+  changing its concentration had only a small effect on the time to
+  cloudiness. This fits the proposed sequence of rapid thiosulfuric
+  acid formation followed by slower decomposition. The cloudiness
+  times alone leave the rate-determining step uncertain.
+
+  \labquestion{Base on the principle of the experimental method, the
+    reaction rate is considered as an instantaneous rate or average rate.}
+
+  It estimates the average rate from mixing until cloudiness first
+  appears. If about the same amount of sulfur forms at that point
+  in each run, \(1/\Delta t\) is proportional to the average rate.
+  It approximates the initial rate when only a small fraction of
+  the reactants has been consumed.
+
+  \labquestion{If the order of adding \ce{H2SO4} and
+    \ce{Na2S2O3} is reversed, does the reaction order change?
+    Explain your answer.}
+
+  Reversing the addition should give the same reaction order if the
+  final concentrations, temperature and mechanism are the same.
+  Differences in mixing or stopwatch timing can change the measured
+  time and therefore the apparent order.
+\end{labquestions}
