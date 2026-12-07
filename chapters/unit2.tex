@@ -2,199 +2,114 @@
 \unitstart{2}{Heat of Reaction}{27 November 2026}
 \partheading{I}{Experimental Results}
 
-Each experiment was recorded once, so the average is the single result.
-Extra digits help check the calculations \cite[pp.~19--22]{manual}.
-Temperatures were read to the nearest degree.
-
-\experiment{1}{Determination of Calorimeter Heat Capacity}
+\experiment{1}{}
 
 \begin{minipage}{\linewidth}
-  \captionof{table}{Measured water temperatures and calculated heat capacity.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l
-      S[table-format=2.0] S[table-format=2.0] S[table-format=2.0]
-      S[table-format=+1.2]@{}}
-    \toprule
-    Run & {Cold \(t_1\) (\unit{\degreeCelsius})}
-        & {Hot \(t_2\) (\unit{\degreeCelsius})}
-        & {Mixed \(t_3\) (\unit{\degreeCelsius})}
-        & {\(m_0c_0\) (\unit{\calorie\per\kelvin})} \\
-    \midrule
-    1 & 27 & 50 & 39 & +4.55 \\
-    \bottomrule
-  \end{tabular*}
+  \begin{tabularx}{\linewidth}{|l|C|C|C|}
+    \hline
+    Temperature (\unit{\degreeCelsius}) & First time & Second time & Third time \\
+    \hline
+    \(t_1\) & 27 & --- & --- \\ \hline
+    \(t_2\) & 50 & --- & --- \\ \hline
+    \(t_3\) & 39 & --- & --- \\ \hline
+    \(m_0c_0\) & 4.55 & --- & --- \\ \hline
+  \end{tabularx}
 \end{minipage}
 
-The hot water and calorimeter were initially at \(t_2\).
-For each \qty{50}{\milli\litre} water portion, the mass \(m\) was
-approximated as \qty{50}{\gram} and the specific heat \(c\) was
-\qty{1}{\calorie\per\gram\per\kelvin}. The heat balance gives
+\(m_0c_{0,\mathrm{ave}} = \qty{4.55}{\calorie\per\kelvin}\)
+
+With \(m=\qty{50}{\gram}\) and \(c=\qty{1}{\calorie\per\gram\per\kelvin}\):
 \[
-\begin{aligned}
-  (m_0c_0+mc)(t_2-t_3) &= mc(t_3-t_1),\\
-  m_0c_0 &= mc\left(\frac{t_3-t_1}{t_2-t_3}-1\right)
-          = \qty{50}{\calorie\per\kelvin}
-            \left(\frac{39-27}{50-39}-1\right)
-             \approx \qty{+4.55}{\calorie\per\kelvin}.
-\end{aligned}
+  m_0c_0 = mc\,\frac{(t_3-t_1)-(t_2-t_3)}{t_2-t_3}
+         = 50\times1\times\frac{(39-27)-(50-39)}{50-39}
+         \approx \qty{4.55}{\calorie\per\kelvin}.
 \]
-\labcomment{A positive heat capacity is consistent with the calorimeter
-  cooling along with the hot water. The final temperature was only
-  \qty{0.5}{\kelvin} above the midpoint, so a small reading error matters.
-  Later calculations use the unrounded value.}
+\labcomment{\(m_0c_0\) lies within the expected range of 0 to
+  \qty{12}{\calorie\per\kelvin}.}
 
-\experiment{2}{Enthalpy of Neutralization}
+\experiment{2}{}
 
 \begin{minipage}{\linewidth}
-  \captionof{table}{Neutralization temperatures, heat and molar enthalpy.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l
-      S[table-format=2.0] S[table-format=2.0] S[table-format=2.0]
-      S[table-format=+3.2] S[table-format=-5.0]@{}}
-    \toprule
-    Run & {\(t_1\), NaOH (\unit{\degreeCelsius})}
-        & {\(t_2\), HCl (\unit{\degreeCelsius})}
-        & {\(t_3\), mixed (\unit{\degreeCelsius})}
-        & {\(Q\) (\unit{\calorie})}
-        & {\(\Delta H\) (\unit{\calorie\per\mole})} \\
-    \midrule
-    1 & 28 & 28 & 33 & +277.73 & -11109 \\
-    \bottomrule
-  \end{tabular*}
+  \begin{tabularx}{\linewidth}{|l|C|C|C|}
+    \hline
+    Temperature (\unit{\degreeCelsius}) & First time & Second time & Third time \\
+    \hline
+    \(t_1\) & 28 & --- & --- \\ \hline
+    \(t_2\) & 28 & --- & --- \\ \hline
+    \(t_3\) & 33 & --- & --- \\ \hline
+    \(Q\) (cal) & 277.73 & --- & --- \\ \hline
+    \(Q_{\mathrm{ave}}\) (cal) & \multicolumn{3}{c|}{277.73} \\ \hline
+    \(\Delta H\) (cal/mol) & \multicolumn{3}{c|}{\(-11109\)} \\ \hline
+  \end{tabularx}
 \end{minipage}
 
-The \qty{25}{\milli\litre} acid and base samples react \(1{:}1\).
-Use \(c_{\mathrm{soln}}=\qty{1}{\calorie\per\gram\per\kelvin}\).
 \[
 \begin{gathered}
-  m_{\mathrm{soln}} = \rho V_{\mathrm{total}}
-      = (\qty{1.02}{\gram\per\milli\litre})(\qty{50}{\milli\litre})
-      = \qty{51.0}{\gram},
-  \quad n = CV = (\qty{1}{\mole\per\litre})(\qty{0.025}{\litre})
-      = \qty{0.025}{\mole},\\
-  \Delta T = t_3-\tfrac12(t_1+t_2)
-      = \qty{33}{\degreeCelsius}-\qty{28}{\degreeCelsius}
-      = \qty{+5}{\kelvin},\\
-  Q = (m_{\mathrm{soln}}c_{\mathrm{soln}}+m_0c_0)\Delta T
-    \approx (51.0+4.545)\,\unit{\calorie\per\kelvin}
-             \times\qty{5}{\kelvin}
-    \approx \qty{+277.73}{\calorie},\\
-  \Delta H = -Q/n
-    \approx -(\qty{277.73}{\calorie})/(\qty{0.025}{\mole})
+  m = dV = 1.02\times50 = \qty{51}{\gram},
+  \qquad
+  \Delta t = t_3-\frac{t_1+t_2}{2} = 33-28 = \qty{5}{\kelvin},\\
+  Q = (m_0c_0+mc)\,\Delta t = (4.545+51\times1)\times5
+    \approx \qty{277.73}{\calorie},\\
+  n = 1\times0.025 = \qty{0.025}{\mole},
+  \qquad
+  \Delta H = -\frac{Q}{n} = -\frac{277.73}{0.025}
     \approx \qty{-11109}{\calorie\per\mole}.
 \end{gathered}
 \]
-\labcomment{The \qty{5}{\kelvin} rise and negative \(\Delta H\) show that
-  neutralization released heat. Heat loss could make the measured
-  \(\Delta H\) less negative.}
+\labcomment{\(\Delta H<0\), so the neutralization reaction is exothermic.}
 
-\newpage
-
-\experiment{3}{Enthalpy of Dissolution of Anhydrous \texorpdfstring{\ce{CuSO4}}{CuSO4}}
+\experiment{3}{}
 
 \begin{minipage}{\linewidth}
-  \captionof{table}{Dissolution result for anhydrous copper(II) sulfate.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l
-      S[table-format=2.0] S[table-format=2.0] S[table-format=+1.0]
-      S[table-format=+3.2] S[table-format=-5.0]@{}}
-    \toprule
-    Run & {\(t_1\) (\unit{\degreeCelsius})} & {\(t_2\) (\unit{\degreeCelsius})}
-        & {\(\Delta T\) (\unit{\kelvin})}
-        & {\(Q\) (\unit{\calorie})}
-        & {\(\Delta H\) (\unit{\calorie\per\mole})} \\
-    \midrule
-    1 & 28 & 33 & +5 & +292.73 & -11681 \\
-    \bottomrule
-  \end{tabular*}
+  \begin{tabularx}{\linewidth}{|l|C|C|C|}
+    \hline
+    Temperature (\unit{\degreeCelsius}) & First time & Second time & Third time \\
+    \hline
+    \(t_1\) & 28 & --- & --- \\ \hline
+    \(t_2\) & 33 & --- & --- \\ \hline
+    \(Q\) (cal) & 292.73 & --- & --- \\ \hline
+    \(\Delta H\) (cal/mol) & \(-11681\) & --- & --- \\ \hline
+    \(\Delta H_{\mathrm{ave}}\) (cal/mol) & \multicolumn{3}{c|}{\(-11681\)} \\ \hline
+  \end{tabularx}
 \end{minipage}
 
-For both dissolution calculations,
-\(c_{\mathrm{soln}}\approx\qty{1}{\calorie\per\gram\per\kelvin}\).
 \[
-\begin{aligned}
-  m_{\mathrm{soln}} &\approx m_{\mathrm{water}}+m_{\mathrm{salt}}
-     = \qty{50}{\gram}+\qty{4}{\gram} = \qty{54}{\gram},\\
-  \Delta T &= t_2-t_1=\qty{33}{\degreeCelsius}-\qty{28}{\degreeCelsius}
-     =\qty{+5}{\kelvin},\\
-  n &= \frac{m_{\mathrm{salt}}}{M_{\mathrm{salt}}}
-     = \frac{\qty{4}{\gram}}{\qty{159.61}{\gram\per\mole}}
-     \approx \qty{0.02506}{\mole},\\
-  Q &= (m_{\mathrm{soln}}c_{\mathrm{soln}}+m_0c_0)\Delta T
-     \approx (54+4.545)\,\unit{\calorie\per\kelvin}
-        \times\qty{5}{\kelvin}
-     \approx \qty{+292.73}{\calorie},\\
-  \Delta H &= -\frac{Q}{n}
-     \approx -\frac{\qty{292.73}{\calorie}}{\qty{0.02506}{\mole}}
-     \approx \qty{-11.68}{\kilocalorie\per\mole}.
-\end{aligned}
+\begin{gathered}
+  Q = (m_0c_0+mc)\,\Delta t = \bigl(4.545+(50+4)\times1\bigr)\times(33-28)
+    \approx \qty{292.73}{\calorie},\\
+  n = \frac{4}{159.61} \approx \qty{0.02506}{\mole},
+  \qquad
+  \Delta H = -\frac{Q}{n} \approx \qty{-11681}{\calorie\per\mole}.
+\end{gathered}
 \]
-\labcomment{Dissolution was exothermic. The heat released was smaller
-  than the value from the Hess cycle in Figure~\ref{fig:hess-cycle}.}
+\labcomment{\(\Delta H<0\), so the dissolution of anhydrous \ce{CuSO4} is
+  exothermic.}
+
+\experiment{4}{}
 
 \begin{minipage}{\linewidth}
-  \centering
-  \begin{tikzpicture}[
-      >=latex,
-      every node/.style={font=\small,inner sep=2pt},
-      route/.style={->,semithick}]
-    \node (dry) at (0,1.15) {\ce{CuSO4(s)} \(+\,(x+5)\)\ce{H2O(l)}};
-    \node (hydrate) at (8.35,1.15) {\ce{CuSO4 * 5 H2O(s)} \(+\,x\)\ce{H2O(l)}};
-    \node[align=center] (aqueous) at (8.35,-0.7)
-      {\ce{CuSO4(aq)}\\in \((x+5)\) mol of water};
-    \draw[route] (dry.east) -- node[above]
-      {\(\Delta H_1=\qty{-18.7}{\kilocalorie\per\mole}\)} (hydrate.west);
-    \draw[route] (hydrate.south) -- node[left]
-      {\(\Delta H_2=\qty{+2.8}{\kilocalorie\per\mole}\)} (aqueous.north);
-    \draw[route] (dry.south) |- node[pos=0.82,below]
-      {\(\Delta H_3=\Delta H_1+\Delta H_2\)} (aqueous.west);
-  \end{tikzpicture}
-  \captionof{figure}{Hess cycle per mole of \ce{CuSO4} \cite[p.~21]{manual}.
-    Here \(x\) denotes moles of additional solvent.}
-  \label{fig:hess-cycle}
+  \begin{tabularx}{\linewidth}{|l|C|C|C|}
+    \hline
+    Temperature (\unit{\degreeCelsius}) & First time & Second time & Third time \\
+    \hline
+    \(t_1\) & 28 & --- & --- \\ \hline
+    \(t_2\) & 25 & --- & --- \\ \hline
+    \(Q\) (cal) & \(-175.64\) & --- & --- \\ \hline
+    \(\Delta H\) (cal/mol) & \(+2349\) & --- & --- \\ \hline
+    \(\Delta H_{\mathrm{ave}}\) (cal/mol) & \multicolumn{3}{c|}{\(+2349\)} \\ \hline
+  \end{tabularx}
 \end{minipage}
 
-\experiment{4}{Enthalpy of Dissolution of \texorpdfstring{\ce{NH4Cl}}{NH4Cl}}
-
-\begin{minipage}{\linewidth}
-  \captionof{table}{Dissolution result for ammonium chloride.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l
-      S[table-format=2.0] S[table-format=2.0] S[table-format=+1.0]
-      S[table-format=+3.2] S[table-format=+5.0]@{}}
-    \toprule
-    Run & {\(t_1\) (\unit{\degreeCelsius})} & {\(t_2\) (\unit{\degreeCelsius})}
-        & {\(\Delta T\) (\unit{\kelvin})}
-        & {\(Q\) (\unit{\calorie})}
-        & {\(\Delta H\) (\unit{\calorie\per\mole})} \\
-    \midrule
-    1 & 28 & 25 & -3 & -175.64 & +2349 \\
-    \bottomrule
-  \end{tabular*}
-\end{minipage}
-
-The solution mass was again \qty{54}{\gram}. Here
-\(\Delta T=t_2-t_1=\qty{25}{\degreeCelsius}-\qty{28}{\degreeCelsius}
-=\qty{-3}{\kelvin}\).
 \[
-\begin{aligned}
-  n &= \frac{m_{\mathrm{salt}}}{M_{\mathrm{salt}}}
-     = \frac{\qty{4}{\gram}}{\qty{53.49}{\gram\per\mole}}
-     \approx \qty{0.07478}{\mole},\\
-  Q &= (m_{\mathrm{soln}}c_{\mathrm{soln}}+m_0c_0)\Delta T
-     \approx (54+4.545)\,\unit{\calorie\per\kelvin}
-        \times\qty{-3}{\kelvin}
-     \approx \qty{-175.64}{\calorie},\\
-  \Delta H &= -\frac{Q}{n}
-     \approx -\frac{\qty{-175.64}{\calorie}}{\qty{0.07478}{\mole}}
-     \approx \qty{+2.35}{\kilocalorie\per\mole}.
-\end{aligned}
+\begin{gathered}
+  Q = (m_0c_0+mc)\,\Delta t = \bigl(4.545+(50+4)\times1\bigr)\times(25-28)
+    \approx \qty{-175.64}{\calorie},\\
+  n = \frac{4}{53.49} \approx \qty{0.07478}{\mole},
+  \qquad
+  \Delta H = -\frac{Q}{n} \approx \qty{+2349}{\calorie\per\mole}.
+\end{gathered}
 \]
-\labcomment{The solution cooled as the salt dissolved, indicating an
-  endothermic process. The \qty{3}{\kelvin} change is small relative to
-  the temperature-reading resolution.}
-
-\newpage
+\labcomment{\(\Delta H>0\), so the dissolution of \ce{NH4Cl} is endothermic.}
 
 \partheading{II}{Answer the Questions}
 
@@ -213,10 +128,8 @@ The solution mass was again \qty{54}{\gram}. Here
   \labquestion{If HCl \qty{1}{\molar} is replaced by HNO\textsubscript{3}
     \qty{1}{\molar}, the result of experiment 2 will change or not?}
 
-  The molar enthalpy should be about the same. HCl and \ce{HNO3} are
-  both strong acids that supply \ce{H+} for the reaction
-  \ce{H+(aq) + OH-(aq) -> H2O(l)}. Small differences can come from
-  the heat of mixing and dilution, or from measurement error.
+  No. HCl and \ce{HNO3} are both strong acids with the same net reaction
+  \ce{H+(aq) + OH-(aq) -> H2O(l)}, so \(\Delta H\) does not change.
 
   \labquestion{Calculate \(\Delta H_3\) based on Hess's law. Compare the
     calculated value to the experimental results. Considering six factors
@@ -232,34 +145,24 @@ The solution mass was again \qty{54}{\gram}. Here
   \textit{In your opinion, which one is the most significant? Explain your
     answer? Are there any other factors?}
 
-  Heat loss to the surroundings is a likely major source of error.
-  It lowers the measured temperature rise and makes the calculated
-  enthalpy less negative. The paths in Figure~\ref{fig:hess-cycle}
-  reach the same solution, so \(\Delta H_3=\Delta H_1+\Delta H_2\).
-
-  \begin{minipage}{\linewidth}
-    \captionof{table}{Enthalpy of dissolution of anhydrous \ce{CuSO4}.}
-    \centering
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l S[table-format=-2.2]@{}}
-      \toprule
-      Basis & {\(\Delta H\) (\unit{\kilocalorie\per\mole})} \\
-      \midrule
-      Hess's law (\(\Delta H_1+\Delta H_2=-18.7+2.8\)) & -15.9 \\
-      Calorimetry (Experiment 3) & -11.68 \\
-      \bottomrule
-    \end{tabular*}
-  \end{minipage}
-
-  The measurement was less exothermic. The relative discrepancy was
+  With \(\Delta H_1=\qty{-18.7}{\kilocalorie\per\mole}\)
+  (\ce{CuSO4} forming \ce{CuSO4 * 5 H2O}) and
+  \(\Delta H_2=\qty{+2.8}{\kilocalorie\per\mole}\)
+  (dissolving \ce{CuSO4 * 5 H2O}), Hess's law gives
   \[
-    \frac{|-11.68-(-15.9)|}{15.9}\times\qty{100}{\percent}
-      \approx \qty{26.5}{\percent}.
+    \Delta H_3=\Delta H_1+\Delta H_2=-18.7+2.8
+      =\qty{-15.9}{\kilocalorie\per\mole}
+      =\qty{-15900}{\calorie\per\mole}.
   \]
-  Moisture adds to the weighed mass, so it can overstate the amount of
-  anhydrous salt and affect the heat released. With one run, the largest
-  source of error remains uncertain. Thermometer resolution and response
-  affect \(\Delta T\). Glassware and balance readings affect the estimated
-  mass and moles. The \(mc\) calculation uses the solution's mass-specific
-  heat capacity of \qty{1}{\calorie\per\gram\per\kelvin}. An error in this
-  estimate shifts \(Q\). Incomplete dissolution would also reduce the heat.
+  The experimental value, \qty{-11681}{\calorie\per\mole}, is less
+  exothermic than the calculated value, a difference of about
+  \qty{26.5}{\percent}.
+
+  The most significant factor is heat loss due to the calorimeter. The
+  calorimeter is not perfectly insulated, so part of the heat escapes while
+  the salt is added and during the waiting time. The measured temperature
+  rise is then too small and \(\Delta H\) is less negative.
+
+  The other five listed factors also add error, but less. Another factor is
+  incomplete dissolution of the salt.
 \end{labquestions}

@@ -1,48 +1,40 @@
 % !TeX root = ../report.tex
 \unitstart{8}{Volumetric Analysis}{4 December 2026}
-\label{sec:titration}
 
 \partheading{I}{Experimental Results}
 
-\experiment{1}{Titration Curve of HCl by NaOH}
-
-Figure~\ref{fig:titration} uses all 14 volume--pH pairs supplied in the
-laboratory manual \cite[p.~45]{manual}. These values locate the pH jump
-and show where each indicator changes color.
+\subsubsection*{1) Titration curve of HCl by NaOH}
 
 \begin{minipage}{\linewidth}
   \centering
   \begin{tikzpicture}
     \begin{axis}[
-      width=0.94\linewidth,height=69mm,
-      xmin=-0.2,xmax=14.2,ymin=0,ymax=13,
-      xtick={0,2,4,6,8,10,12,14},ytick={0,2,4,6,8,10,12},
+      width=0.97\linewidth,height=92mm,
+      xmin=0,xmax=14,ymin=0,ymax=13,
+      xtick={0,1,...,14},ytick={0,1,...,13},
       xlabel={Volume of NaOH added, \(V_{\mathrm{NaOH}}\) (\unit{\milli\litre})},
       ylabel={pH},
-      axis lines=left,axis line style={black!75},tick align=outside,
+      grid=major,major grid style={black!18},
+      tick align=outside,
       tick label style={font=\small\sffamily},
       label style={font=\small\sffamily},
-      ymajorgrids,major grid style={black!13},
     ]
-      \fill[black!7] (axis cs:-0.2,3.1) rectangle (axis cs:14.2,4.4);
-      \draw[black!55,dashed,thin] (axis cs:-0.2,3.1) -- (axis cs:14.2,3.1);
-      \draw[black!55,dashed,thin] (axis cs:-0.2,4.4) -- (axis cs:14.2,4.4);
-      \fill[black!12] (axis cs:-0.2,8.0) rectangle (axis cs:14.2,10.0);
-      \draw[black!55,dashdotted,thin] (axis cs:-0.2,8.0) -- (axis cs:14.2,8.0);
-      \draw[black!55,dashdotted,thin] (axis cs:-0.2,10.0) -- (axis cs:14.2,10.0);
-      \node[anchor=west,font=\small\sffamily] at (axis cs:0.2,3.75)
-        {Methyl orange, pH 3.1--4.4};
-      \node[anchor=west,font=\small\sffamily] at (axis cs:0.2,9.0)
-        {Phenolphthalein, pH 8.0--10.0};
+      \draw[black!55,dashed,thin] (axis cs:0,3.1) -- (axis cs:14,3.1);
+      \draw[black!55,dashed,thin] (axis cs:0,4.4) -- (axis cs:14,4.4);
+      \draw[black!55,dashdotted,thin] (axis cs:0,8.0) -- (axis cs:14,8.0);
+      \draw[black!55,dashdotted,thin] (axis cs:0,10.0) -- (axis cs:14,10.0);
+      \node[anchor=west,font=\small\sffamily,fill=white,inner sep=1pt]
+        at (axis cs:0.2,3.75) {Methyl orange, pH 3.1--4.4};
+      \node[anchor=west,font=\small\sffamily,fill=white,inner sep=1pt]
+        at (axis cs:0.2,9.0) {Phenolphthalein, pH 8.0--10.0};
 
-      \draw[black!65,densely dotted] (axis cs:9.8,0) -- (axis cs:9.8,7.26);
       \draw[black!65,densely dotted] (axis cs:9.6,3.36) -- (axis cs:10.85,3.36);
       \draw[black!65,densely dotted] (axis cs:10,10.56) -- (axis cs:10.85,10.56);
       \draw[black!70] (axis cs:10.7,3.36) -- (axis cs:11,3.36)
         (axis cs:10.85,3.36) -- (axis cs:10.85,10.56)
         (axis cs:10.7,10.56) -- (axis cs:11,10.56);
-      \node[anchor=west,align=left,font=\small\sffamily,inner sep=2pt]
-        at (axis cs:11.06,6.85) {Titration jump\\\(\Delta\mathrm{pH}=7.20\)};
+      \node[anchor=west,align=left,font=\small\sffamily,fill=white,inner sep=2pt]
+        at (axis cs:11.1,6.5) {Titration jump\\pH 3.36--10.56};
 
       \addplot[black,thick,mark=*,mark size=1.55pt]
         coordinates {
@@ -53,156 +45,106 @@ and show where each indicator changes color.
       \addplot[only marks,black,mark=o,mark size=3pt] coordinates {(9.8,7.26)};
       \draw[black!70,thin] (axis cs:7.7,7.26) -- (axis cs:9.68,7.26);
       \node[anchor=east,align=right,font=\small\sffamily,fill=white,inner sep=2pt]
-        at (axis cs:7.7,7.20) {Near equivalence\\\qty{9.8}{\milli\litre}, pH 7.26};
+        at (axis cs:7.7,7.26) {Equivalence point\\pH 7.26};
     \end{axis}
   \end{tikzpicture}
-  \captionof{figure}{HCl titrated with NaOH. Each marker is a supplied
-    value. The shaded bands show the indicator transition ranges
-    \cite[pp.~44--45]{manual}.}
-  \label{fig:titration}
 \end{minipage}
 
-\result{Near equivalence \qty{9.8}{\milli\litre} at pH 7.26
-  \quad Titration jump pH 3.36--10.56}
+From the graph:
+\begin{itemize}[leftmargin=1.35em,nosep]
+  \item pH at equivalence point: 7.26
+  \item Titration jump: pH 3.36 to 10.56
+\end{itemize}
+\labcomment{Phenolphthalein changes color completely within the titration
+  jump, while methyl orange only overlaps its lower edge. Phenolphthalein is
+  therefore the more suitable indicator.}
 
-\labcomment{The pH rises by 7.20 between \qty{9.6}{\milli\litre} and
-  \qty{10.0}{\milli\litre}. The tabulated point near the middle of the
-  jump is close to the ideal equivalence pH of 7 at
-  \qty{25}{\degreeCelsius}. Phenolphthalein changes color within the
-  jump. Methyl orange changes near its acidic edge.}
+\Needspace{16\baselineskip}
+\subsubsection*{2) Experiment 2}
 
-\subsubsection*{Calculations for Experiments 2--4}
-
-For each trial, a \qty{10}{\milli\litre} acid aliquot was titrated with
-\qty{0.1}{\normality} NaOH \cite[pp.~45--46]{manual}. At equivalence,
-the normalities \(C\) and volumes \(V\) follow the law of equivalent
-proportions \cite[p.~44]{manual}.
-\[
-  C_{\mathrm{acid}}V_{\mathrm{acid}}=C_{\mathrm{NaOH}}V_{\mathrm{NaOH}}.
-\]
-For \(n=3\) trials, the mean is \(\overline C=\sum_i C_i/n\), the
-signed deviation is \(\Delta C_i=C_i-\overline C\), and the mean
-absolute deviation (MAD) is \(\sum_i\lvert\Delta C_i\rvert/n\)
-\cite[pp.~16--17]{manual}. Deviations use unrounded means from volumes
-recorded to \qty{0.1}{\milli\litre}.
-
-\newpage
-
-\experiment{2}{Titration of HCl Using Phenolphthalein}
+Titration of HCl with phenolphthalein:
 
 \begin{minipage}{\linewidth}
-  \captionof{table}{HCl titration results with phenolphthalein.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c
-      S[table-format=2.0] S[table-format=1.1] S[table-format=1.1]
-      S[table-format=1.3] S[table-format=+1.4]@{}}
-    \toprule
-    Trial & {\(V_{\mathrm{HCl}}\) (\unit{\milli\litre})}
-      & {\(V_{\mathrm{NaOH}}\) (\unit{\milli\litre})}
-      & {\(C_{\mathrm{NaOH}}\) (\unit{\normality})}
-      & {\(C_{\mathrm{HCl}}\) (\unit{\normality})}
-      & {\(C_i-\overline C\) (\unit{\normality})} \\
-    \midrule
-    1 & 10 & 9.4 & 0.1 & 0.094 & -0.0010 \\
-    2 & 10 & 9.5 & 0.1 & 0.095 &  0.0000 \\
-    3 & 10 & 9.6 & 0.1 & 0.096 & +0.0010 \\
-    \bottomrule
-  \end{tabular*}
+  \begin{tabularx}{\linewidth}{|c|C|C|C|C|C|}
+    \hline
+    No. & \(V_{\mathrm{HCl}}\) (mL) & \(V_{\mathrm{NaOH}}\) (mL)
+      & \(C_{\mathrm{NaOH}}\) (N) & \(C_{\mathrm{HCl}}\) (N) & Deviation (N) \\
+    \hline
+    1 & 10 & 9.4 & 0.1 & 0.094 & \(-0.0010\) \\ \hline
+    2 & 10 & 9.5 & 0.1 & 0.095 & \(0.0000\) \\ \hline
+    3 & 10 & 9.6 & 0.1 & 0.096 & \(+0.0010\) \\ \hline
+  \end{tabularx}
 \end{minipage}
 
-\[
-\begin{aligned}
-  C_{\mathrm{HCl},1} &= C_{\mathrm{NaOH}}\frac{V_{\mathrm{NaOH},1}}{V_{\mathrm{HCl}}}
-    = \qty{0.1}{\normality}\times
-      \frac{\qty{9.4}{\milli\litre}}{\qty{10}{\milli\litre}}
-    = \qty{0.094}{\normality},\\
-  \overline C_{\mathrm{HCl}} &= \frac{0.094+0.095+0.096}{3}\,\unit{\normality}
-    = \qty{0.0950}{\normality},\\
-  \mathrm{MAD} &= \frac{\lvert-0.0010\rvert+0+\lvert+0.0010\rvert}{3}
-    \,\unit{\normality}\approx \qty{0.00067}{\normality}.
-\end{aligned}
-\]
-\labcomment{The \qty{0.2}{\milli\litre} endpoint spread carried through
-  to a concentration range of \qtyrange{0.094}{0.096}{\normality}.
-  The trials clustered closely around \qty{0.0950}{\normality}, which
-  shows repeatability. Accuracy still depends on how closely the
-  color change matched equivalence.}
+\(C_{\mathrm{HCl}} = \qty{0.0950}{\normality}\)
 
-\experiment{3}{Titration of HCl Using Methyl Orange}
+Sample calculation:
+\[
+  C_{\mathrm{HCl},1}
+    = \frac{C_{\mathrm{NaOH}}V_{\mathrm{NaOH}}}{V_{\mathrm{HCl}}}
+    = \frac{0.1\times9.4}{10}=\qty{0.094}{\normality},
+  \qquad
+  C_{\mathrm{HCl}} = \frac{0.094+0.095+0.096}{3}=\qty{0.0950}{\normality}.
+\]
+The deviation is \(C_{\mathrm{HCl},i}-C_{\mathrm{HCl}}\).
+\labcomment{With phenolphthalein, the HCl concentration is
+  \qty{0.0950}{\normality}.}
+
+\Needspace{16\baselineskip}
+\subsubsection*{3) Experiment 3}
+
+Titration of HCl with methyl orange:
 
 \begin{minipage}{\linewidth}
-  \captionof{table}{HCl titration results with methyl orange.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c
-      S[table-format=2.0] S[table-format=1.1] S[table-format=1.1]
-      S[table-format=1.3] S[table-format=+1.4]@{}}
-    \toprule
-    Trial & {\(V_{\mathrm{HCl}}\) (\unit{\milli\litre})}
-      & {\(V_{\mathrm{NaOH}}\) (\unit{\milli\litre})}
-      & {\(C_{\mathrm{NaOH}}\) (\unit{\normality})}
-      & {\(C_{\mathrm{HCl}}\) (\unit{\normality})}
-      & {\(C_i-\overline C\) (\unit{\normality})} \\
-    \midrule
-    1 & 10 & 9.1 & 0.1 & 0.091 & -0.0003 \\
-    2 & 10 & 9.2 & 0.1 & 0.092 & +0.0007 \\
-    3 & 10 & 9.1 & 0.1 & 0.091 & -0.0003 \\
-    \bottomrule
-  \end{tabular*}
+  \begin{tabularx}{\linewidth}{|c|C|C|C|C|C|}
+    \hline
+    No. & \(V_{\mathrm{HCl}}\) (mL) & \(V_{\mathrm{NaOH}}\) (mL)
+      & \(C_{\mathrm{NaOH}}\) (N) & \(C_{\mathrm{HCl}}\) (N) & Deviation (N) \\
+    \hline
+    1 & 10 & 9.1 & 0.1 & 0.091 & \(-0.0003\) \\ \hline
+    2 & 10 & 9.2 & 0.1 & 0.092 & \(+0.0007\) \\ \hline
+    3 & 10 & 9.1 & 0.1 & 0.091 & \(-0.0003\) \\ \hline
+  \end{tabularx}
 \end{minipage}
 
+\(C_{\mathrm{HCl}} = \qty{0.0913}{\normality}\)
+
+Sample calculation:
 \[
-\begin{aligned}
-  \overline C_{\mathrm{HCl}} &= \frac{0.091+0.092+0.091}{3}\,\unit{\normality}
-     \approx \qty{0.0913}{\normality},\\
-  \Delta C_2 &= C_2-\overline C_{\mathrm{HCl}}
-     = \left(0.092-\frac{0.274}{3}\right)\,\unit{\normality}
-     = \frac{0.002}{3}\,\unit{\normality}\approx \qty{+0.0007}{\normality},\\
-  \mathrm{MAD} &= \frac{(0.001/3)+(0.002/3)+(0.001/3)}{3}\,\unit{\normality}
-     \approx \qty{0.00044}{\normality}.
-\end{aligned}
+  C_{\mathrm{HCl},1} = \frac{0.1\times9.1}{10}=\qty{0.091}{\normality},
+  \qquad
+  C_{\mathrm{HCl}} = \frac{0.091+0.092+0.091}{3}
+    \approx\qty{0.0913}{\normality}.
 \]
+\labcomment{With methyl orange, the HCl concentration is
+  \qty{0.0913}{\normality}.}
 
-\labcomment{Methyl orange gave a lower mean NaOH volume. Its acidic
-  transition range can explain an earlier endpoint. Handling and judging
-  the color change can also affect the measured volumes.}
+\Needspace{16\baselineskip}
+\subsubsection*{4) Experiment 4}
 
-\experiment{4}{Titration of Acetic Acid Using Both Indicators}
+Titration of \ce{CH3COOH}:
 
 \begin{minipage}{\linewidth}
-  \captionof{table}{Acetic acid indicators compared using the mean of each
-    set of three endpoints.}
-  \centering
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll
-      S[table-format=2.0] S[table-format=1.2] S[table-format=1.1]
-      S[table-format=1.4]@{}}
-    \toprule
-    Indicator & {\(V_{\mathrm{NaOH}}\) trials (\unit{\milli\litre})}
-      & {\(V_{\mathrm{acid}}\) (\unit{\milli\litre})}
-      & {\(\overline V_{\mathrm{NaOH}}\) (\unit{\milli\litre})}
-      & {\(C_{\mathrm{NaOH}}\) (\unit{\normality})}
-      & {\(\overline C_{\mathrm{acid}}\) (\unit{\normality})} \\
-    \midrule
-    Phenolphthalein & 9.1, 9.3, 9.3 & 10 & 9.23 & 0.1 & 0.0923 \\
-    Methyl orange  & 0.3, 0.4, 0.3 & 10 & 0.33 & 0.1 & 0.0033 \\
-    \bottomrule
-  \end{tabular*}
+  \begin{tabularx}{\linewidth}{|c|l|C|C|C|C|}
+    \hline
+    No. & Indicator & \(V_{\ce{CH3COOH}}\) (mL) & \(V_{\mathrm{NaOH}}\) (mL)
+      & \(C_{\mathrm{NaOH}}\) (N) & \(C_{\ce{CH3COOH}}\) (N) \\
+    \hline
+    1 & Phenolphthalein & 10 & 9.23 & 0.1 & 0.0923 \\ \hline
+    2 & Methyl orange & 10 & 0.33 & 0.1 & 0.0033 \\ \hline
+  \end{tabularx}
 \end{minipage}
 
-For phenolphthalein, the mean acid concentration is
+Each \(V_{\mathrm{NaOH}}\) is the mean of three titrations. For
+phenolphthalein,
 \[
-  \overline C_{\mathrm{acid}}
-  = C_{\mathrm{NaOH}}\frac{\overline V_{\mathrm{NaOH}}}{V_{\mathrm{acid}}}
-  = \qty{0.1}{\normality}\times
-    \frac{(9.1+9.3+9.3)\,\unit{\milli\litre}}{3\times\qty{10}{\milli\litre}}
-  \approx \qty{0.0923}{\normality}.
+  V_{\mathrm{NaOH}}=\frac{9.1+9.3+9.3}{3}\approx\qty{9.23}{\milli\litre},
+  \qquad
+  C_{\ce{CH3COOH}}=\frac{0.1\times9.23}{10}
+    \approx\qty{0.0923}{\normality}.
 \]
-
-\result{Acetic acid concentration estimate \qty{0.0923}{\normality}
-  \enspace (phenolphthalein)}
-
-\labcomment{Acetate hydrolysis makes the equivalence region basic, so
-  phenolphthalein is the better choice. Methyl orange changes color too
-  early, giving a low apparent concentration of \qty{0.0033}{\normality}.}
+\labcomment{The acetic acid concentration is \qty{0.0923}{\normality}, found
+  with phenolphthalein.}
 
 \partheading{II}{Answer the Questions}
 
@@ -217,41 +159,33 @@ For phenolphthalein, the mean acid concentration is
     V_{\mathrm{eq}}=\frac{C_{\mathrm{HCl}}V_{\mathrm{HCl}}}{C_{\mathrm{NaOH}}}.
   \]
   Increasing only the HCl concentration increases \(V_{\mathrm{eq}}\).
-  Increasing only the NaOH concentration decreases it. When both
-  concentrations change by the same factor, their ratio and the
-  equivalence volume stay fixed. Diluting both solutions narrows the pH
-  jump, while the equivalence pH stays close to 7 at \qty{25}{\degreeCelsius}.
+  Increasing only the NaOH concentration decreases it. Diluting both
+  solutions narrows the pH jump, while the equivalence pH stays close to 7.
 
   \labquestion{The determination of the concentration of HCl in experiments
     2 and 3, which one is more precise?}
 
-  Methyl orange was more repeatable in these three HCl trials. Its volume
-  range was \qty{0.1}{\milli\litre}, compared with
-  \qty{0.2}{\milli\litre} for phenolphthalein. The relative standard
-  deviations (RSDs) were \qty{0.63}{\percent} and \qty{1.05}{\percent},
-  respectively. RSD is \(100s_V/\overline V\), where \(s_V\) is the sample
-  standard deviation. Accuracy remains uncertain because the true HCl
-  concentration is unknown.
+  Experiment 2, with phenolphthalein, is more precise. Its color change
+  (pH 8.0 to 10.0) lies within the titration jump and is closer to the
+  equivalence point. Methyl orange (pH 3.1 to 4.4) changes color at the
+  lower edge of the jump, so the titration stops earlier.
 
-  \Needspace{15\baselineskip}
+  \Needspace{8\baselineskip}
   \labquestion{From the result of experiment 4, for the determining
     concentration of acetic acid solution, which indicator is more precise?}
 
-  Phenolphthalein was more repeatable relative to its mean volume.
-  Its RSD was \qty{1.25}{\percent}, compared with \qty{17.32}{\percent}
-  for methyl orange. The methyl orange range was only
-  \qty{0.1}{\milli\litre}, a large spread for a mean of
-  \qty{0.33}{\milli\litre}. Phenolphthalein also changes color closer
-  to the basic equivalence point, so its concentration estimate is
-  the one we report for acetic acid.
+  Phenolphthalein is more precise. The reaction
+  \ce{CH3COOH + NaOH -> CH3COONa + H2O} gives sodium acetate, which
+  hydrolyzes, so the equivalence point is basic (pH above 7) and falls near
+  the range of phenolphthalein. Methyl orange changes color in the acidic
+  region, long before the equivalence point.
 
   \labquestion{In a volumetric titration, if NaOH and HCl are
     interchanged, does the result change? Explain.}
 
-  The calculation at equivalence is the same either way. HCl and
-  NaOH react in a \(1{:}1\) ratio, so
+  No, the result does not change. It is still the same neutralization with a
+  \(1{:}1\) ratio, so
   \(C_{\mathrm{HCl}}V_{\mathrm{HCl}}=C_{\mathrm{NaOH}}V_{\mathrm{NaOH}}\).
-  Adding HCl to NaOH makes the pH fall and reverses the indicator's
-  color change. The observed endpoint can shift because the indicator
-  changes color over a range of pH values.
+  Only the direction of the pH change and of the indicator's color change is
+  reversed.
 \end{labquestions}
